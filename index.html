@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Haritha — From Kunal</title>
+  <style>
+    :root {
+      --bg-top: #fdf6f3;
+      --bg-bottom: #f6e7e2;
+      --card-bg: #fffdfb;
+      --text-main: #3a2d2b;
+      --text-muted: #7a635f;
+      --accent: #b86b63;
+      --accent-hover: #a25850;
+      --accent-soft: #f9ece8;
+      --border-soft: #efe0da;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      line-height: 1.8;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .corner-rose {
+      position: fixed;
+      width: 110px;
+      height: 110px;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .corner-rose.top-left {
+      top: 14px;
+      left: 14px;
+    }
+
+    .corner-rose.bottom-right {
+      bottom: 14px;
+      right: 14px;
+      transform: rotate(180deg);
+    }
+
+    /* Floating hearts layer when she says yes */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--accent);
+      animation: floatUp linear forwards;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(var(--drift, 18px)) scale(1.05) rotate(8deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(calc(var(--drift, 18px) * -0.6)) scale(1.15) rotate(-8deg);
+        opacity: 0;
+      }
+    }
+
+    /* Prompt screen */
+    .gate-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(92, 54, 48, 0.08);
+    }
+
+    .gate-card[hidden] {
+      display: none;
+    }
+
+    .gate-rose {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 1.6rem;
+    }
+
+    .gate-title {
+      font-size: 1.38rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .gate-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #e2ccc4;
+      background: #fffdfb;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gate-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 107, 99, 0.16);
+    }
+
+    .gate-btn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .gate-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .gate-btn:active {
+      transform: scale(0.99);
+    }
+
+    .gate-hint {
+      min-height: 20px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    /* Main letter view */
+    .letter-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 44px 38px;
+      box-shadow: 0 18px 45px rgba(92, 54, 48, 0.08);
+      animation: softReveal 0.55s ease both;
+    }
+
+    .letter-card[hidden] {
+      display: none;
+    }
+
+    @keyframes softReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .flourish {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+    }
+
+    .inline-roses {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+    }
+
+    .greeting {
+      font-size: 1.38rem;
+      margin-bottom: 22px;
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .little-things {
+      margin-top: 26px;
+      padding: 20px 22px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+    }
+
+    .little-things-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .little-things ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .little-things li::before {
+      content: "🌹 ";
+      font-size: 0.9rem;
+    }
+
+    /* Interactive meet-up & date section */
+    .invite-box {
+      margin-top: 26px;
+      padding: 24px 22px;
+      background: #fff8f6;
+      border: 1px solid #ead2ca;
+      border-radius: 16px;
+    }
+
+    .invite-status {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .invite-prompt {
+      font-size: 1.06rem;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-yes {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-yes:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-no {
+      border: 1px solid #d9beb5;
+      background: #ffffff;
+      color: var(--text-muted);
+    }
+
+    .btn-no:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .date-panel {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed #e5c9c0;
+      animation: softReveal 0.45s ease both;
+    }
+
+    .date-panel[hidden] {
+      display: none;
+    }
+
+    .date-question {
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .date-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .date-input {
+      flex: 1 1 210px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2ccc4;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .date-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 107, 99, 0.16);
+    }
+
+    .thank-you-note {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--text-main);
+      font-size: 1rem;
+      animation: softReveal 0.45s ease both;
+    }
+
+    .thank-you-note[hidden] {
+      display: none;
+    }
+
+    .reply-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: #ffffff;
+      color: var(--accent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .copy-feedback {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .signature {
+      margin-top: 28px;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    @media (max-width: 520px) {
+      .gate-card,
+      .letter-card {
+        padding: 30px 22px;
+        border-radius: 16px;
+      }
+
+      .corner-rose {
+        width: 78px;
+        height: 78px;
+      }
+
+      .greeting {
+        font-size: 1.22rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <!-- Soft corner rose accent (top-left) -->
+  <svg class="corner-rose top-left" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M22 98C26 68 44 46 72 34" stroke="#7c8c6e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M45 55C32 48 24 52 24 62C34 64 42 60 45 55Z" fill="#95a884"/>
+    <path d="M58 42C56 28 64 22 73 26C70 36 65 41 58 42Z" fill="#95a884"/>
+    <circle cx="76" cy="30" r="18" fill="#d88a82" fill-opacity="0.7"/>
+    <path d="M76 16C84 16 90 22 90 30C90 38 83 43 75 43C68 43 63 38 63 31C63 25 68 21 74 21C79 21 82 25 82 29C82 32 79 35 76 35" stroke="#b86b63" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Soft corner rose accent (bottom-right) -->
+  <svg class="corner-rose bottom-right" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M22 98C26 68 44 46 72 34" stroke="#7c8c6e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M45 55C32 48 24 52 24 62C34 64 42 60 45 55Z" fill="#95a884"/>
+    <path d="M58 42C56 28 64 22 73 26C70 36 65 41 58 42Z" fill="#95a884"/>
+    <circle cx="76" cy="30" r="18" fill="#d88a82" fill-opacity="0.7"/>
+    <path d="M76 16C84 16 90 22 90 30C90 38 83 43 75 43C68 43 63 38 63 31C63 25 68 21 74 21C79 21 82 25 82 29C82 32 79 35 76 35" stroke="#b86b63" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Step 1: Question prompt before the letter appears -->
+  <section class="gate-card" id="gateCard" aria-label="Question before opening note">
+    <div class="gate-rose" aria-hidden="true">🌹</div>
+    <h1 class="gate-title">Who is Kunal to you?</h1>
+    <p class="gate-subtitle">
+      Answer to continue.
+    </p>
+    <form class="gate-form" id="answerForm">
+      <input
+        type="text"
+        id="answerInput"
+        class="gate-input"
+        placeholder="Your answer..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="gate-btn">Continue</button>
+    </form>
+    <p class="gate-hint" id="gateHint" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Step 2: The letter (hidden until she answers "friend") -->
+  <main class="letter-card" id="letterCard" hidden>
+    <div class="header-row">
+      <div class="flourish">A Note For Haritha</div>
+      <div class="inline-roses" aria-hidden="true">🌹 🌹</div>
+    </div>
+
+    <h1 class="greeting">Hey Haritha,</h1>
+
+    <p>
+      I’ve been thinking about you a lot lately, and I just wanted to put into
+      words how much talking to you has meant to me. I know you’re coming out of
+      a heavy chapter and still figuring out what your heart wants next, so
+      please hear this with zero pressure attached: I’m not asking you to rush
+      anything or have it all figured out today.
+    </p>
+
+    <p>
+      What I do know is that every conversation with you feels genuine,
+      grounding, and easy in a way that’s rare. I love the warmth you bring, the
+      way you talk about things you care about, and how natural it feels just
+      being ourselves when we’re chatting. You’ve quietly become one of my
+      favorite parts of the day.
+    </p>
+
+    <p>
+      Take all the time you need to catch your breath and find your footing. I’m
+      right here—patient, sincere, and hoping that whenever your heart feels
+      ready for something new, you might let me show you how much I care.
+    </p>
+
+    <section class="little-things" aria-label="Little things you might like">
+      <div class="little-things-title">Little Things For Whenever You Need a Smile</div>
+      <ul>
+        <li>Your go-to comfort drink or sweet treat on me—zero strings attached</li>
+        <li>A slow, easy walk, coffee run, or quiet hangout whenever you feel up to it</li>
+        <li>A soft playlist or movie pick for winding down after a long day</li>
+      </ul>
+    </section>
+
+    <section class="invite-box" aria-label="Meeting and getting to know each other">
+      <div class="invite-status" id="inviteStatus">When You Feel Up For It</div>
+      <p class="invite-prompt" id="invitePrompt">
+        Haritha, whenever you have a little free time, would you like to find some time to meet up, talk, and simply get to know each other a bit better—no rush at all?
+      </p>
+
+      <div class="choice-row" id="choiceRow">
+        <button type="button" class="choice-btn btn-yes" id="yesBtn">Yes, I’d like that</button>
+        <button type="button" class="choice-btn btn-no" id="noBtn">Not right now</button>
+      </div>
+
+      <div class="date-panel" id="datePanel" hidden>
+        <p class="date-question">
+          That genuinely made me smile. What day or time feels easiest for you for a simple, relaxed date—coffee, dessert, or a quiet walk?
+        </p>
+        <form class="date-form" id="dateForm">
+          <input
+            type="text"
+            id="dateInput"
+            class="date-input"
+            placeholder="e.g., This Saturday afternoon or evening..."
+            required
+          />
+          <button type="submit" class="choice-btn btn-yes">Send Idea</button>
+        </form>
+      </div>
+
+      <div class="thank-you-note" id="thankYouNote" hidden>
+        <div id="thankYouText"></div>
+        <div class="reply-actions">
+          <button type="button" class="copy-btn" id="copyReplyBtn">Copy Reply to Kunal</button>
+          <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="signature">— Kunal</div>
+  </main>
+
+  <script>
+    const EXPECTED_ANSWER = "friend";
+    const MAX_NO_CLICKS = 2;
+
+    const gateCard = document.getElementById("gateCard");
+    const letterCard = document.getElementById("letterCard");
+    const answerForm = document.getElementById("answerForm");
+    const answerInput = document.getElementById("answerInput");
+    const gateHint = document.getElementById("gateHint");
+
+    const heartsLayer = document.getElementById("heartsLayer");
+    const inviteStatus = document.getElementById("inviteStatus");
+    const invitePrompt = document.getElementById("invitePrompt");
+    const choiceRow = document.getElementById("choiceRow");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const datePanel = document.getElementById("datePanel");
+    const dateForm = document.getElementById("dateForm");
+    const dateInput = document.getElementById("dateInput");
+    const thankYouNote = document.getElementById("thankYouNote");
+    const thankYouText = document.getElementById("thankYouText");
+    const copyReplyBtn = document.getElementById("copyReplyBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+
+    let noCount = 0;
+    let replyToCopy = "";
+
+    function normalizeAnswer(value) {
+      return value.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function showThankYou(htmlMessage, plainReply) {
+      replyToCopy = plainReply;
+      copyFeedback.textContent = "";
+      thankYouText.innerHTML = htmlMessage;
+      thankYouNote.hidden = false;
+    }
+
+    function showerHearts() {
+      const heartChars = ["♥", "💕", "💖", "💗", "🌹"];
+      const totalHearts = 42;
+
+      for (let i = 0; i < totalHearts; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("span");
+          heart.className = "floating-heart";
+          heart.textContent = heartChars[i % heartChars.length];
+
+          const leftPercent = Math.random() * 96 + 2;
+          const sizePx = Math.floor(Math.random() * 18) + 18;
+          const durationSec = (Math.random() * 2.4 + 3.2).toFixed(2);
+          const driftPx = Math.floor(Math.random() * 60 - 30) + "px";
+
+          heart.style.left = leftPercent + "%";
+          heart.style.fontSize = sizePx + "px";
+          heart.style.animationDuration = durationSec + "s";
+          heart.style.setProperty("--drift", driftPx);
+
+          heartsLayer.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, (parseFloat(durationSec) + 0.5) * 1000);
+        }, i * 85);
+      }
+    }
+
+    function handleYes() {
+      showerHearts();
+      inviteStatus.textContent = "A Warm Yes";
+      invitePrompt.textContent =
+        "I’m really glad you said yes, Haritha. Getting to spend some real time with you means a lot.";
+      choiceRow.hidden = true;
+      thankYouNote.hidden = true;
+      datePanel.hidden = false;
+      dateInput.focus();
+    }
+
+    answerForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const entered = normalizeAnswer(answerInput.value);
+
+      if (entered === EXPECTED_ANSWER) {
+        gateCard.hidden = true;
+        letterCard.hidden = false;
+      } else {
+        gateHint.textContent = "Try again.";
+        answerInput.select();
+      }
+    });
+
+    yesBtn.addEventListener("click", handleYes);
+
+    noBtn.addEventListener("click", function () {
+      noCount += 1;
+
+      if (noCount === 1) {
+        inviteStatus.textContent = "Chance 1 of 2";
+        invitePrompt.textContent =
+          "Completely fair—no pressure at all, Haritha. Even a quick, casual coffee or chat just to get to know each other better could be nice. How about it?";
+        yesBtn.textContent = "Okay, let’s meet";
+        noBtn.textContent = "Still no";
+      } else if (noCount === 2) {
+        inviteStatus.textContent = "Chance 2 of 2 (Last Ask)";
+        invitePrompt.textContent =
+          "I’ll give it one more gentle ask, Haritha: no expectations, no rush—just a relaxed chance to talk and get to know each other. Would you like to?";
+        yesBtn.textContent = "Yes, let’s do it";
+        noBtn.textContent = "No thanks";
+      } else {
+        choiceRow.hidden = true;
+        datePanel.hidden = true;
+        inviteStatus.textContent = "All Good";
+        invitePrompt.textContent =
+          "I hear you, Haritha, and I respect your space completely. Thank you for reading this—I’m always glad to chat whenever you feel like it.";
+        showThankYou(
+          "<strong>Thank you, Haritha.</strong>",
+          "Hey Kunal, I read your note—thank you for being so understanding and easy to talk to."
+        );
+      }
+    });
+
+    dateForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const chosenDate = dateInput.value.trim();
+      if (!chosenDate) return;
+
+      dateForm.hidden = true;
+      showThankYou(
+        "<strong>Thank you, Haritha.</strong> I’d love to plan something easy around <em>" +
+          escapeHtml(chosenDate) +
+          "</em> and look forward to getting to know you more.",
+        "Hey Kunal, I read your note and would love to meet up—how about " + chosenDate + "?"
+      );
+    });
+
+    copyReplyBtn.addEventListener("click", async function () {
+      if (!replyToCopy) return;
+
+      try {
+        await navigator.clipboard.writeText(replyToCopy);
+        copyFeedback.textContent = "Copied! Ready to paste to Kunal.";
+      } catch (err) {
+        const helper = document.createElement("textarea");
+        helper.value = replyToCopy;
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand("copy");
+        document.body.removeChild(helper);
+        copyFeedback.textContent = "Copied! Ready to paste to Kunal.";
+      }
+    });
+  </script>
+</body>
+</html>
